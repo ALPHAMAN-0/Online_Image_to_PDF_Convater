@@ -1,8 +1,6 @@
 # 6. Runtime view
 
-**Last updated:** 2026-12-05
-
-Three scenarios cover the main runtime behaviour. All of them run in the browser.
+Three scenarios cover the main runtime behaviour. All of them run in the browser, and the participant names match the [C4 Level 3](../03-c4-model/03-component.md) names.
 
 ## Scenario 1: add images
 
@@ -10,10 +8,10 @@ The user drops files on the uploader or picks them with the file dialog. The upl
 
 ```mermaid
 sequenceDiagram
-    actor U as User
-    participant Up as ImageUploader
+    actor U as End user
+    participant Up as Image Uploader
     participant Hook as useImageUpload
-    participant Grid as ImageGrid
+    participant Grid as Image Grid
     U->>Up: Drop files or pick files
     Up->>Up: react-dropzone filters by type and size
     Up->>Hook: addFiles with accepted files
@@ -25,7 +23,12 @@ sequenceDiagram
     Hook-->>U: Toast with the number of images added
 ```
 
-Source: [components/image-uploader.tsx](../../components/image-uploader.tsx), [hooks/use-image-upload.ts](../../hooks/use-image-upload.ts).
+Points to note:
+
+- The uploader and the hook both check the type and the size. The hook's own rejection toast is not reached for files dropped on the zone, because react-dropzone passes only accepted files to the handler (see [R-05](11-risks-and-technical-debt.md)).
+- Each preview is a blob URL created with `URL.createObjectURL` and released when the image is removed or the list is cleared.
+
+**Evidence:** `components/image-uploader.tsx`, `hooks/use-image-upload.ts`.
 
 ## Scenario 2: generate a PDF
 
@@ -33,11 +36,11 @@ This is the main flow. The user clicks Generate PDF. Each image is prepared in t
 
 ```mermaid
 sequenceDiagram
-    actor U as User
-    participant Bar as GenerateBar
+    actor U as End user
+    participant Bar as Generate Bar
     participant Gen as usePdfGenerator
-    participant PDF as generatePdf
-    participant Img as prepareImageForPdf
+    participant PDF as PDF Generator
+    participant Img as Image Utilities
     U->>Bar: Click Generate PDF
     Bar->>Gen: generate with images and settings
     Gen->>PDF: generatePdf with images, settings and progress callback
@@ -48,16 +51,21 @@ sequenceDiagram
         Img-->>PDF: JPEG data URL with pixel size
         PDF->>PDF: Compute page size and place image
         PDF-->>Gen: Progress ratio, current page and total
-        Gen-->>U: Progress bar text Processing page X of Y
+        Gen-->>U: Progress text, Processing page X of Y
     end
     PDF-->>Gen: PDF Blob
     Gen->>Gen: Sanitise file name and download the Blob
     Gen-->>U: Success toast
 ```
 
-If the user changes the list while a run is in progress, the run is not affected because the list is passed in when the run starts. The UI disables the settings and the uploader while generation runs. If generation fails, the hook shows an error toast and logs the error to the console. If the run is aborted, nothing is shown.
+Points to note:
 
-Source: [components/generate-bar.tsx](../../components/generate-bar.tsx), [hooks/use-pdf-generator.ts](../../hooks/use-pdf-generator.ts), [lib/pdf-generator.ts](../../lib/pdf-generator.ts), [lib/image-utils.ts](../../lib/image-utils.ts).
+- The list is passed in when the run starts. Changes made during a run do not affect it.
+- The settings and the uploader are disabled while a run is in progress (`disabled={isGenerating}` in the page).
+- If generation fails, the hook shows an error toast and logs the error with `console.error`.
+- If the run is aborted, nothing is shown. The abort signal is checked before each image. The Cancel function in the hook is not wired to any control in the page (see [R-08](11-risks-and-technical-debt.md)).
+
+**Evidence:** `components/generate-bar.tsx`, `hooks/use-pdf-generator.ts`, `lib/pdf-generator.ts`, `lib/image-utils.ts`, `app/page.tsx`.
 
 ## Scenario 3: settings load and save
 
@@ -65,16 +73,16 @@ Settings are read from `localStorage` after the first render. This avoids a mism
 
 ```mermaid
 sequenceDiagram
-    participant Page as HomePage
+    participant Page as Home Page
     participant Set as usePdfSettings
-    participant LS as localStorage
+    participant LS as Local Storage
     Page->>Set: Mount with default settings
-    Set->>LS: Read key img2pdf settings v1
+    Set->>LS: Read key img2pdf:settings:v1
     LS-->>Set: Saved JSON or nothing
     Set->>Set: Merge saved values over defaults
     Set->>LS: Write settings after every change
 ```
 
-If the stored value cannot be parsed, the defaults are used. If storage is not available, writes are ignored.
+If the stored value cannot be parsed, the defaults are used. If storage is not available, writes are ignored. Stored values are merged without a check of each value (see [R-06](11-risks-and-technical-debt.md)).
 
-Source: [hooks/use-pdf-settings.ts](../../hooks/use-pdf-settings.ts), [lib/constants.ts](../../lib/constants.ts).
+**Evidence:** `hooks/use-pdf-settings.ts`, `lib/constants.ts`.
