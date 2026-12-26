@@ -31,7 +31,7 @@ flowchart TB
 |---------|------|------------|----------------|
 | End user | Person | Browser | Adds images, orders them, sets options and downloads the PDF |
 | Maintainer | Person | Git | Changes the code and the docs, and pushes them to `main` |
-| Image to PDF Converter | Software system | Next.js 14, React, TypeScript | Converts images to a PDF with no server-side processing |
+| Image to PDF Converter | Software system | Next.js 16, React, TypeScript | Converts images to a PDF with no server-side processing |
 | GitHub Actions | External system | `.github/workflows/deploy.yml` | Runs `npm ci`, `npm run build` and the Pages deploy |
 | GitHub Pages | External system | GitHub Pages | Serves the built files over HTTPS |
 | Vercel | External system (optional) | Vercel Next.js import | Can host the same build; the README describes it as optional |
