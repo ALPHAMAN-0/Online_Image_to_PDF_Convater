@@ -9,7 +9,7 @@ The C4 diagrams live in [03-c4-model](../03-c4-model/README.md). The decisions a
 | § | Section | Summary for this project |
 |---|---------|-------------------------|
 | 1 | [Introduction and goals](01-introduction-and-goals.md) | The converter's features, its top quality goals (privacy first) and its stakeholders |
-| 2 | [Architecture constraints](02-architecture-constraints.md) | Next.js 14 static export, browser-only work, the deploy workflow and the lack of tests |
+| 2 | [Architecture constraints](02-architecture-constraints.md) | Next.js 16 static export, browser-only work, the deploy workflow and the lack of tests |
 | 3 | [Context and scope](03-context-and-scope.md) | The browser and the user, the GitHub Pages host and the build pipeline, and what is out of scope |
 | 4 | [Solution strategy](04-solution-strategy.md) | Static export, browser processing, jsPDF, hooks and shadcn/ui, each linked to its ADR |
 | 5 | [Building block view](05-building-block-view.md) | The app shell, components, hooks and library modules, with their source paths |

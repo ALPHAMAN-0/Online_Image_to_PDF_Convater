@@ -6,7 +6,7 @@ This diagram zooms into the app. It has one runnable container, the static web a
 flowchart TB
     user(["<b>End user</b><br/>[Person]"])
     subgraph boundary ["Image to PDF Converter [Software System]"]
-        web["<b>Web App</b><br/>[Container: Next.js 14 static export, React 18, TypeScript]<br/>Runs in the browser: picks images, builds the PDF, starts the download"]
+        web["<b>Web App</b><br/>[Container: Next.js 16 static export, React 19, TypeScript]<br/>Runs in the browser: picks images, builds the PDF, starts the download"]
         store[("<b>Local Storage</b><br/>[Container: browser localStorage]<br/>Saved PDF settings under img2pdf:settings:v1")]
     end
     ghp["<b>GitHub Pages</b><br/>[External System]<br/>Hosts the static files"]
@@ -29,7 +29,7 @@ flowchart TB
 | Element | Type | Technology | Responsibility |
 |---------|------|------------|----------------|
 | End user | Person | Browser | Uses the page to convert images |
-| Web App | Container | Next.js 14 with the App Router, static export (`output: "export"`), React 18, TypeScript, Tailwind CSS | Renders the page, validates files, prepares images, builds the PDF and starts the download. No server code runs. |
+| Web App | Container | Next.js 16 with the App Router, static export (`output: "export"`), React 19, TypeScript, Tailwind CSS | Renders the page, validates files, prepares images, builds the PDF and starts the download. No server code runs. |
 | Local Storage | Container (data store) | Browser `localStorage` | Keeps the PDF settings across visits. Images are never stored. |
 | GitHub Pages | External system | GitHub Pages | Serves the built files |
 

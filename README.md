@@ -10,7 +10,7 @@ Turn a set of photos, scans or screenshots into one PDF without uploading them a
 
 ## Overview
 
-A 100% client-side **Image to PDF Converter** built with **Next.js 14**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. Convert JPG, PNG, WEBP, GIF, and BMP images into a single PDF — entirely in your browser. No uploads. No accounts. No cost.
+A 100% client-side **Image to PDF Converter** built with **Next.js 16**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. Convert JPG, PNG, WEBP, GIF, and BMP images into a single PDF — entirely in your browser. No uploads. No accounts. No cost.
 
 It exists for anyone who needs to bundle images into a PDF (receipts, scanned pages, phone photos) but doesn't want to hand private files to an online converter. The app is a static site, so it can be hosted for free on GitHub Pages or Vercel.
 
@@ -46,7 +46,7 @@ It exists for anyone who needs to bundle images into a PDF (receipts, scanned pa
 
 | Concern | Library |
 | --- | --- |
-| Framework | [Next.js 14 (App Router)](https://nextjs.org/), static export (`output: "export"`) |
+| Framework | [Next.js 16 (App Router)](https://nextjs.org/), static export (`output: "export"`) |
 | Language | TypeScript |
 | Styling | [Tailwind CSS v3](https://tailwindcss.com/) + [tailwindcss-animate](https://github.com/jamiebuilds/tailwindcss-animate) |
 | UI primitives | [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/) |
@@ -156,7 +156,7 @@ Online_Image_to_PDF_Convater/
 
 ### Prerequisites
 
-- **Node.js 18.17+** (the Next.js 14 minimum; the deploy workflow uses Node 20)
+- **Node.js 20.9+** (the Next.js 16 minimum; the deploy workflow uses Node 20)
 - npm, pnpm, or yarn
 
 ### Install

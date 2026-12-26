@@ -6,7 +6,7 @@ The constraints below come from the manifests, the configuration files and the R
 
 | Constraint | Background / evidence |
 |------------|-----------------------|
-| Next.js 14 (`next` ^14.2.5) with the App Router and TypeScript (`typescript` ^5.5.3). | [package.json](../../package.json) |
+| Next.js 16 (`next` ^16.5.3) with the App Router and TypeScript (`typescript` ^5.5.3). | [package.json](../../package.json) |
 | Static export: `output` is `"export"`, so the build writes a folder of plain files and no Node server runs. | [next.config.mjs](../../next.config.mjs), [ADR-0002](../04-adr/0002-nextjs-static-export.md) |
 | `trailingSlash` is true and `images.unoptimized` is true. Next.js image optimisation needs a server, so it is off. | [next.config.mjs](../../next.config.mjs) |
 | The base path comes from `NEXT_PUBLIC_BASE_PATH`. GitHub Pages serves the site under a sub-path. | [next.config.mjs](../../next.config.mjs), [deploy.yml](../../.github/workflows/deploy.yml) |

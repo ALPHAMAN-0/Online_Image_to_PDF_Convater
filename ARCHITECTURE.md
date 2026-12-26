@@ -3,7 +3,7 @@ tags: [architecture, Online_Image_to_PDF_Convater]
 ---
 
 ## Stack
-- Next.js 14 (App Router) + TypeScript, per package.json.
+- Next.js 16 (App Router) + TypeScript, per package.json.
 - Tailwind CSS v3 + tailwindcss-animate, shadcn/ui + Radix UI primitives (package.json).
 - react-dropzone (uploads), @dnd-kit (reordering), jsPDF (PDF generation), exifr (EXIF), sonner (toasts), next-themes (theming) — all in package.json dependencies.
 - 100% client-side: no backend, no env vars (README.md L3-5, L110).

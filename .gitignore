@@ -37,3 +37,7 @@ next-env.d.ts
 
 # IDE
 .idea
+
+# env files (never commit real values)
+.env*
+!.env.example

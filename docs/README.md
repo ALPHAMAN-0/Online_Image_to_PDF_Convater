@@ -1,6 +1,6 @@
 # Image to PDF Converter: documentation
 
-The Image to PDF Converter is a static web app that combines images into one PDF entirely in the browser. It is built with Next.js 14, TypeScript, React and Tailwind CSS, and it is published to GitHub Pages.
+The Image to PDF Converter is a static web app that combines images into one PDF entirely in the browser. It is built with Next.js 16, TypeScript, React and Tailwind CSS, and it is published to GitHub Pages.
 
 ## The five pillars
 
